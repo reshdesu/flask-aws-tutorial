@@ -1,6 +1,7 @@
-from application import db
+from application import application, db
 from application.models import Data
 
-db.create_all()
+with application.app_context():
+    db.create_all()
 
 print("DB created.")
